@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilosNombres.css') }}">
+</head>
+<body>
+    <div class="container">
+    <form action="/ejercicio2" method="POST">
+        <label for="nombre1">Nombre 1:</label>
+        <input type="text" id="nombre1" name="nombre1" required><br>
+
+        <label for="nombre2">Nombre 2:</label>
+        <input type="text" id="nombre2" name="nombre2" required><br>
+
+        <label for="nombre3">Nombre 3:</label>
+        <input type="text" id="nombre3" name="nombre3" required><br><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <hr>
+
+    {% if nombre_mas_largo and cantidad_caracteres %}
+     <div class="resultado">
+        <h2>Resultado:</h2>
+        <p><strong>El nombre con mayor cantidad de caracteres es:</strong> {{ nombre_mas_largo }}</p>
+        <p><strong>El nombre tiene:</strong> {{ cantidad_caracteres }}caracteres</p>
+     </div>
+    {% endif %}
+
+    <br>
+    <a href="/">Volver al Inicio</a>
+     </div>
+</body>
+</html>
